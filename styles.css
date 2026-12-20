@@ -87,6 +87,7 @@
   --stage-deep: #10203b;
   --stage-light: #31578f;
   --stage-grid: #a8d9ff12;
+  --stage-response: #4386b866;
   --violet: #c5b6ff;
   --mint: #84edba;
   --amber: #ffd18b;
@@ -295,13 +296,20 @@ nav .nav-contact:hover {
   color: var(--text);
   padding: 0 12px;
 }
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
 .hero {
-  min-height: clamp(580px, calc(100svh - 78px), 822px);
+  /* Leave a glimpse of the professional-focus strip on desktop rather
+     than consuming the entire first viewport with hero whitespace. */
+  min-height: clamp(580px, calc(100svh - 166px), 756px);
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
   align-items: center;
   gap: clamp(24px, 5vw, 72px);
-  padding-block: 64px 48px;
+  padding-block: 44px 36px;
 }
 .hero-content {
   position: relative;
@@ -382,6 +390,10 @@ textarea:disabled {
   font-size: 14px;
   margin-top: 24px;
 }
+.availability {
+  color: var(--mint);
+  font-weight: 600;
+}
 .portrait-stage {
   height: clamp(456px, 43vw, 550px);
   border-radius: 30px;
@@ -408,6 +420,20 @@ textarea:disabled {
   align-items: flex-start;
   justify-content: center;
   padding-top: 109px;
+}
+/* Decorative light responds to the user-triggered swing only. Its
+   resting state is transparent; the underlying blueprint remains static. */
+.stage-response {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--stage-response),
+    transparent 72%
+  );
 }
 .lanyard {
   position: absolute;
@@ -900,6 +926,10 @@ summary {
   font-weight: 600;
   padding-top: 12px;
 }
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 details > p {
   padding: 0 0 8px;
 }
@@ -915,7 +945,7 @@ details > p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   min-width: 0;
   background: var(--skill-surface, var(--surface));
   border: 1px solid var(--skill-border, var(--border));
@@ -957,7 +987,7 @@ details > p {
 .tech-list {
   list-style: none;
   margin: 0;
-  padding: 24px 0 0;
+  padding: 20px 0 0;
   display: flex;
   align-items: stretch;
   border-top: 1px solid var(--inner-divider);
@@ -1070,9 +1100,11 @@ details > p {
   font-size: 14px;
   margin-top: 16px;
   min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .contact-email:hover {
-  text-decoration: underline;
+  color: var(--accent-hover);
 }
 .contact-form {
   display: flex;

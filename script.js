@@ -95,21 +95,40 @@
   const gsap = window.gsap;
   const card = document.querySelector("[data-card]");
   const swing = document.querySelector("[data-swing]");
+  const stageLight = document.querySelector(".stage-response");
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", (context) => {
-    // The lanyard is intentional, user-triggered motion. Nothing moves on hover or load.
+    // A single short interaction couples the card swing and stage lighting.
+    // Nothing moves on hover or load. Ignore repeat presses until it settles.
     swing.hidden = false;
+    let swingTimeline;
     context.add("swingCard", () => {
-      gsap.killTweensOf(card);
-      gsap
+      if (swingTimeline?.isActive()) return;
+      swingTimeline = gsap
         .timeline()
-        .to(card, { rotation: 5, duration: 0.3, ease: "power2.out" })
-        .to(card, {
-          rotation: -5,
-          duration: 0.55,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
+        .to(card, { rotation: 5, duration: 0.3, ease: "power2.out" }, 0)
+        .to(stageLight, { opacity: 0.8, duration: 0.32, ease: "power2.out" }, 0)
+        .to(card, { rotation: -8, duration: 0.3, ease: "sine.inOut" }, 0.3)
+        .to(
+          card,
+          {
+            rotation: -5,
+            duration: 0.3,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          0.6,
+        )
+        .to(
+          stageLight,
+          {
+            opacity: 0,
+            duration: 0.58,
+            ease: "sine.inOut",
+            clearProps: "opacity",
+          },
+          0.32,
+        );
     });
     const move = () => context.swingCard();
     swing.addEventListener("click", move);
@@ -155,7 +174,9 @@
           .focus({ preventScroll: true });
       swing.hidden = true;
       swing.removeEventListener("click", move);
-      gsap.killTweensOf(card);
+      swingTimeline?.kill();
+      gsap.killTweensOf([card, stageLight]);
+      gsap.set(stageLight, { clearProps: "opacity" });
       gsap.set([card, ...document.querySelectorAll(".tech-mark")], {
         clearProps: "transform",
       });

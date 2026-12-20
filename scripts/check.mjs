@@ -63,6 +63,8 @@ const contrastPairs = [
   ["text", "bg"],
   ["muted", "bg"],
   ["accent", "bg"],
+  ["mint", "bg"],
+  ["accent-hover", "contact-surface"],
   ["accent-ink", "accent"],
   ["accent-ink", "accent-hover"],
   ["text", "surface"],
