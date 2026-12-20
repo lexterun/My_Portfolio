@@ -27,7 +27,7 @@ GitHub is the source of truth and is connected to the existing Vercel project; p
 - `index.html`: approved portfolio content, native project disclosures, contact form and metadata.
 - `styles.css`: design tokens, grid layouts, responsive navigation, visual project illustrations and accessibility styles.
 - `script.js`: navigation, active section detection, mailto draft composition and scoped GSAP motion. No scripts required to read content.
-- `assets/`: portrait, supplied brand reference and generated DP favicon.
+- `assets/`: portrait, supplied brand reference, generated DP favicon, and local technology logo SVGs.
 - `scripts/build.mjs`: reproducible static build.
 - `vercel.json`: build configuration and security response headers.
 
@@ -51,3 +51,8 @@ GSAP is pinned and served locally; the motion preference is handled dynamically,
 **20 December 2026 — Git source:** Adopted `lexterun/My_Portfolio` as the approved source repository, preserving the existing Vercel production URL and configuration.
 
 **20 December 2026 — Skills update:** Updated the skills section and profile/SEO copy to reflect Dexter’s stated toolkit: frontend development, Figma, CSS, JavaScript, HTML, PHP, Cisco network topology, and SQL. Removed previously listed, unconfirmed framework and delivery-tool tags. Retained the existing layout and verified career history.
+
+
+**20 December 2026 — Skills showcase:** Replaced decorative glyphs and tags with seven named technology marks within four responsive skill groups. HTML5, CSS3, JavaScript, Figma and PHP artwork is from [Devicon v2.18.0](https://github.com/devicons/devicon/tree/v2.18.0/icons) (MIT; PHP transparent padding trimmed; licence in `assets/skills/DEVICON-LICENSE.txt`). Cisco artwork is from [Simple Icons v16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/cisco.svg) (CC0; tinted Cisco blue and trimmed transparent padding). All brand marks belong to their respective owners; identification is not an endorsement or a claim of certification. SQL is represented by an original neutral database pictogram, not a database vendor's logo. The existing GSAP version is unchanged: on viewport entry each group's marks settle in a brief staggered sequence; text stays visible, motion is disabled when reduced motion is requested, and asynchronous tweens are scoped to their matchMedia context.
+
+Skills showcase validation: `npm test` passed (JavaScript syntax and static build). Chromium checked at 1440, 1280, 900, 768, 651, 650, 390 and 320 px; all seven image marks loaded, labels were retained, no horizontal overflow or clipped skill-card content was detected, and no network or JavaScript errors were recorded. Sampled motion frames confirmed staggered entry and clean resting transforms; dynamic reduced-motion changes and no-JavaScript loading passed. The new SVG image assets total approximately 10.6 KB uncompressed. No runtime libraries were added. Consult [Modern Web Guidance: motion](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md) and [image priority](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/performance/optimize-image-priority.md). Browser checks were Chromium-only; full frame-rate and real-user Core Web Vitals were not measured.

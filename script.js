@@ -65,7 +65,7 @@
   const swing = document.querySelector('[data-swing]');
   const stage = document.querySelector('[data-stage]');
   const media = gsap.matchMedia();
-  media.add('(prefers-reduced-motion: no-preference)', () => {
+  media.add('(prefers-reduced-motion: no-preference)', context => {
     // The portrait and headline remain visible even during initial motion.
     gsap.fromTo('.hero-content', {y:12}, {y:0, duration:.75, ease:'power2.out', clearProps:'transform'});
     gsap.fromTo(card, {rotation:-9, y:-10}, {rotation:-5, y:0, duration:1, ease:'elastic.out(1,.7)'});
@@ -84,15 +84,27 @@
     swing.addEventListener('click', move);
     stage.addEventListener('pointermove', pointerMove, {passive:true});
     stage.addEventListener('pointerleave', pointerLeave);
-    // Animate a small vertical offset only; text is never hidden or made unavailable.
+    // Observe the logo strip itself, so the motion plays when its marks enter view.
+    // The skills sequence presents each technology group in reading order.
+    // Keep headings, text and logos visible without JS, and animate only the marks.
+    // Context registration captures tweens created asynchronously by the observer.
+    context.add('reveal', entry => {
+      if (entry.target.matches('.tech-list')) {
+        gsap.timeline().fromTo(entry.target.querySelectorAll('.tech-mark'),
+          {y:12, scale:.86},
+          {y:0, scale:1, duration:.68, stagger:.085, ease:'power3.out', clearProps:'transform'});
+      } else {
+        gsap.fromTo(entry.target,{y:12},{y:0,duration:.7,ease:'power2.out',clearProps:'transform'});
+      }
+    });
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
-        gsap.fromTo(entry.target,{y:12},{y:0,duration:.7,ease:'power2.out',clearProps:'transform'});
+        context.reveal(entry);
       });
-    },{threshold:.15}) : null;
-    document.querySelectorAll('.project,.skill,.timeline article').forEach(element => observer?.observe(element));
+    },{threshold:.2}) : null;
+    document.querySelectorAll('.project,.tech-list,.timeline article').forEach(element => observer?.observe(element));
     return () => {
       observer?.disconnect();
       swing.hidden = true;
@@ -100,7 +112,7 @@
       stage.removeEventListener('pointermove',pointerMove);
       stage.removeEventListener('pointerleave',pointerLeave);
       gsap.killTweensOf(card);
-      gsap.set([card, ...document.querySelectorAll('.project,.skill,.timeline article')],{clearProps:'transform'});
+      gsap.set([card, ...document.querySelectorAll('.project,.tech-mark,.timeline article')],{clearProps:'transform'});
     };
   });
   addEventListener('pagehide', event => { if (!event.persisted) media.revert(); });
