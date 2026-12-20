@@ -1,0 +1,15 @@
+{
+  "name": "dexter-pamplona-portfolio",
+  "version": "1.0.0",
+  "description": "Dexter H. Pamplona — software developer portfolio",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "python3 -m http.server 4173 --directory dist",
+    "test": "node --check script.js && node scripts/build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "gsap": "3.13.0"
+  },
+  "private": true
+}
