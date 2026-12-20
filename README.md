@@ -20,7 +20,7 @@ Open http://localhost:4173. The build copies source files and the locked GSAP 3.
 - Select `main` as the production branch for deployment on push.
 - Production URL verified: https://dexter-pamplona-portfolio.vercel.app/. If you change the public domain, update canonical and social metadata, robots.txt and sitemap.xml.
 
-Direct deployment to the existing Vercel project was successful. GitHub is the source of truth; configure the Vercel project’s Git integration with this repository to enable deployments on push.
+GitHub is the source of truth and is connected to the existing Vercel project; pushes to `main` trigger production deployments.
 
 ## Source guide
 
@@ -49,3 +49,5 @@ GSAP is pinned and served locally; the motion preference is handled dynamically,
 **20 December 2026 — Validation:** Production build and syntax passed. Chromium checked at 1440, 1280, 768, 390 and 320 px; no horizontal overflow, missing portrait or JavaScript errors. Mobile disclosure, Escape, project details, dynamic reduced motion and no-JavaScript rendering passed. Improved field contrast and keyboard focus after review. Production returned HTTP 200. Canonical metadata, robots.txt and sitemap were added after the verified hostname became available.
 
 **20 December 2026 — Git source:** Adopted `lexterun/My_Portfolio` as the approved source repository, preserving the existing Vercel production URL and configuration.
+
+**20 December 2026 — Skills update:** Updated the skills section and profile/SEO copy to reflect Dexter’s stated toolkit: frontend development, Figma, CSS, JavaScript, HTML, PHP, Cisco network topology, and SQL. Removed previously listed, unconfirmed framework and delivery-tool tags. Retained the existing layout and verified career history.
