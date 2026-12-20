@@ -7,43 +7,45 @@
 /* Hallmark · reworded "Have an idea? Let's make it real." to "Let’s work together" · the contact interaction and copy purpose remain. */
 /* Hallmark · reworded "I design & build digital products with purpose." to "Designing and building digital products." · concise opening leaves more room for the actual portrait. */
 /* Hallmark · dismissed 3 · the lanyard strap edges are an illustration of the existing portrait badge, not a card accent. */
-/* Tokens: existing dark editorial palette; the accent, portrait, artwork and control roles are now named. */
+/* Developer palette: midnight navy and cyan are the shared interface colours.
+   Violet, mint and amber identify the named skill groups; project art keeps its
+   own palette. Use solid semantic foregrounds, not gradient-filled text. */
 :root {
   color-scheme: dark;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --font-display: "Manrope", var(--font-body);
-  --bg: #101015;
-  --surface: #18181f;
-  --surface-alt: #20202a;
-  --text: #f6f4f9;
-  --muted: #b7b5c2;
-  --accent: #c5b4ff;
-  --border: #33323d;
-  --accent-ink: #17121f;
-  --brand-border: #4c445d;
-  --brand-surface: #211c2d;
-  --accent-hover: #ded3ff;
-  --surface-hover: #24202e;
-  --stage-border: #373440;
-  --strap-left: #6b588a;
-  --strap-right: #8c75b3;
+  --bg: #0b1220;
+  --surface: #121e30;
+  --surface-alt: #172740;
+  --text: #f1f6ff;
+  --muted: #b2c2d8;
+  --accent: #63e6ff;
+  --border: #2c3d53;
+  --accent-ink: #071924;
+  --brand-border: #386376;
+  --brand-surface: #142d3c;
+  --accent-hover: #a6f4ff;
+  --surface-hover: #1c354a;
+  --stage-border: #3b5d85;
+  --strap-left: #227baf;
+  --strap-right: #60c9df;
   --shadow-strong: #0007;
-  --clip-edge: #625b69;
-  --clip-light: #c5bdcc;
-  --clip-dark: #706779;
-  --clip-border: #bbb1c4;
+  --clip-edge: #50667c;
+  --clip-light: #d1e4ee;
+  --clip-dark: #527089;
+  --clip-border: #adc7d8;
   --shadow: #0006;
-  --badge-paper: #f0eef1;
-  --badge-ink: #1a1720;
+  --badge-paper: #f0f5fa;
+  --badge-ink: #112033;
   --badge-highlight: #fff;
   --badge-image: #e7e1e3;
-  --badge-muted: #655b72;
-  --badge-divider: #c6c1cc;
-  --badge-detail: #4d4658;
-  --badge-monogram: #594972;
-  --badge-button-border: #696275;
-  --badge-button-surface: #22202de6;
-  --badge-button-hover: #393249;
+  --badge-muted: #43596d;
+  --badge-divider: #bfccd8;
+  --badge-detail: #324a60;
+  --badge-monogram: #11678c;
+  --badge-button-border: #a0bad2;
+  --badge-button-surface: #11233c;
+  --badge-button-hover: #284967;
   --northstar-canvas: #26372f;
   --northstar-surface: #101b19;
   --northstar-border: #6c8375;
@@ -76,12 +78,26 @@
   --assembly-shape-gold: #e5a358;
   --assembly-shape-lilac: #b6b3e4;
   --assembly-shape-blue: #8f9cc5;
-  --inner-divider: #ffffff17;
-  --contact-surface: #22202c;
-  --contact-border: #3d364d;
-  --control-border: #857b99;
-  --control-surface: #181721;
-  --control-placeholder: #a29bab;
+  --inner-divider: #ffffff26;
+  --contact-surface: #14283c;
+  --contact-border: #335a75;
+  --control-border: #859cb8;
+  --control-surface: #0d1a2b;
+  --control-placeholder: #aebfd6;
+  --stage-deep: #10203b;
+  --stage-light: #31578f;
+  --stage-grid: #a8d9ff12;
+  --violet: #c5b6ff;
+  --mint: #84edba;
+  --amber: #ffd18b;
+  --frontend-surface: #122c3b;
+  --frontend-border: #2e5b70;
+  --design-surface: #24233e;
+  --design-border: #504971;
+  --backend-surface: #142e30;
+  --backend-border: #325e59;
+  --network-surface: #302b26;
+  --network-border: #69563e;
   --radius: 24px;
   --shell: 1200px;
   --pad: clamp(20px, 4.8vw, 64px);
@@ -255,6 +271,7 @@ nav a[aria-current] {
   color: var(--text);
 }
 nav a[aria-current] {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-thickness: 2px;
@@ -266,6 +283,8 @@ nav .nav-contact {
   color: var(--text);
 }
 nav .nav-contact:hover {
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--surface-alt);
 }
 .menu-toggle {
@@ -292,6 +311,10 @@ nav .nav-contact:hover {
   font-size: clamp(3.2rem, 6.2vw, 6rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
+}
+/* Solid emphasis keeps the key phrase readable in forced-colour mode. */
+.hero-emphasis {
+  color: var(--accent);
 }
 .hero-description {
   max-width: 45ch;
@@ -366,7 +389,21 @@ textarea:disabled {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--surface-alt);
+  /* The grid belongs to the portrait stage, not the general UI. The
+     highlight models soft studio lighting behind the physical badge. */
+  background-color: var(--stage-deep);
+  background-image:
+    linear-gradient(var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px),
+    radial-gradient(
+      ellipse at 66% 38%,
+      var(--stage-light),
+      var(--stage-deep) 76%
+    );
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -510,6 +547,9 @@ textarea:disabled {
   line-height: 1.2;
   font-size: clamp(20px, 2.8vw, 32px);
   letter-spacing: -0.04em;
+}
+.trust > div:first-child strong {
+  color: var(--accent);
 }
 .trust span {
   display: block;
@@ -863,8 +903,9 @@ summary {
 details > p {
   padding: 0 0 8px;
 }
-/* Technology showcase: aligned logo strips, visible names, and a fixed reading order.
-   Logos retain their colours; reserved image space prevents layout shift during loading. */
+/* Technology showcase: four corresponding colour families are assigned by
+   skill category, not by implied expertise level. Named headings and logo
+   labels convey the information even when colours are overridden. */
 .skills-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -876,16 +917,33 @@ details > p {
   justify-content: space-between;
   gap: 28px;
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--skill-surface, var(--surface));
+  border: 1px solid var(--skill-border, var(--border));
   padding: clamp(24px, 3vw, 32px);
   border-radius: var(--radius);
 }
 .skill--frontend {
-  background: var(--surface-alt);
-  border-color: var(--border);
+  --skill-color: var(--accent);
+  --skill-surface: var(--frontend-surface);
+  --skill-border: var(--frontend-border);
+}
+.skill--design {
+  --skill-color: var(--violet);
+  --skill-surface: var(--design-surface);
+  --skill-border: var(--design-border);
+}
+.skill--backend {
+  --skill-color: var(--mint);
+  --skill-surface: var(--backend-surface);
+  --skill-border: var(--backend-border);
+}
+.skill--network {
+  --skill-color: var(--amber);
+  --skill-surface: var(--network-surface);
+  --skill-border: var(--network-border);
 }
 .skill h3 {
+  color: var(--skill-color, var(--text));
   font-size: clamp(1.4rem, 2vw, 1.8rem);
   letter-spacing: -0.035em;
   line-height: 1.2;
@@ -1008,7 +1066,7 @@ details > p {
 }
 .contact-email {
   display: block;
-  color: var(--muted);
+  color: var(--accent);
   font-size: 14px;
   margin-top: 16px;
   min-height: 44px;
