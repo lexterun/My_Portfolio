@@ -27,8 +27,9 @@ GitHub is the source of truth and is connected to the existing Vercel project; p
 - `index.html`: approved portfolio content, native project disclosures, contact form and metadata.
 - `styles.css`: design tokens, grid layouts, responsive navigation, visual project illustrations and accessibility styles.
 - `script.js`: navigation, active section detection, mailto draft composition and scoped GSAP motion. No scripts required to read content.
-- `assets/`: portrait, supplied brand reference, generated DP favicon, and local technology logo SVGs.
+- `assets/`: portrait, supplied brand reference, generated DP favicon, local technology logo SVGs and the local Manrope display font.
 - `scripts/build.mjs`: reproducible static build.
+- `scripts/check.mjs`: post-build integrity checks for local links, anchors, assets, labels, fonts and metadata.
 - `vercel.json`: build configuration and security response headers.
 
 The contact form composes an email draft; it has no backend, tracking or submission database. The project illustrations are visual interpretations of the approved portfolio entries, not source screenshots or performance data. No school or employer affiliation is inferred from the original ID-card artwork.
@@ -40,7 +41,7 @@ The contact form composes an email draft; it has no backend, tracking or submiss
 - [Apple HIG design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) and [motion](https://developer.apple.com/design/human-interface-guidelines/motion)
 - [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), especially image priority, semantic nav and script priority
 
-GSAP is pinned and served locally; the motion preference is handled dynamically, allowing the static alternative when reduced motion is enabled. Project artwork is HTML/CSS. No external fonts, analytics, cookies or third-party tracking were added.
+GSAP is pinned and served locally; the motion preference is handled dynamically, allowing the static alternative when reduced motion is enabled. Project artwork is HTML/CSS. No third-party font requests, analytics, cookies or tracking are used. Manrope is served from the same origin with the platform-native body and fallback font.
 
 ## Change history
 
@@ -58,3 +59,24 @@ GSAP is pinned and served locally; the motion preference is handled dynamically,
 Skills showcase validation: `npm test` passed (JavaScript syntax and static build). Chromium checked at 1440, 1280, 900, 768, 651, 650, 390 and 320 px; all seven image marks loaded, labels were retained, no horizontal overflow or clipped skill-card content was detected, and no network or JavaScript errors were recorded. Sampled motion frames confirmed staggered entry and clean resting transforms; dynamic reduced-motion changes and no-JavaScript loading passed. The new SVG image assets total approximately 10.6 KB uncompressed. No runtime libraries were added. Consult [Modern Web Guidance: motion](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-behaviors/motion.md) and [image priority](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/performance/optimize-image-priority.md). Browser checks were Chromium-only; full frame-rate and real-user Core Web Vitals were not measured.
 
 **20 December 2026 — Node.js skills extension:** Added the user-confirmed Node.js runtime to the backend and database group using the original Devicon v2.18.0 SVG. Updated site metadata and descriptions to clarify semantic HTML, responsive CSS layouts, client/server-side JavaScript, interface design and relational data. Adjusted logo width constraints for three-column strips on small screens. No new runtime dependencies or unconfirmed programming languages were added. `npm test` passed; Chromium verified at 1440, 768, 390 and 320 px (all eight logo images loaded, labels remained readable, no overflow, settled GSAP transforms and reduced-motion static state).
+
+
+### 20 December 2026 — Hallmark and Apple design housekeeping
+
+Scope: polish the existing layout and identity, not a new site. All approved career facts, project names and eight technology marks are retained. The original portrait and lanyard remain the visual signature.
+
+- **Design system:** a single dark editorial palette, named semantic and illustration colour tokens, consistent control outlines, clear section headings, balanced Manrope display type and native system body type. Manrope Latin variable font is locally sourced from [Fontsource v5.3.2](https://www.npmjs.com/package/@fontsource-variable/manrope/v/5.3.2) (SIL Open Font Licence, included in `assets/fonts/MANROPE-LICENSE.txt`). No new runtime dependency. Main layout spacing follows multiples of four; the artwork's optical spacing is intentionally retained.
+- **Content and trust:** reduced duplicate labels, simplified the hero and section titles, retained approved claims, and made the existing project-illustration disclosure visible before the projects. Sample dashboard bars are not analytics. The contact form still opens an email draft; it does not submit to a backend.
+- **Accessibility and interaction:** solid navigation surface, active-link underline in addition to colour, visible focus, larger secondary control outlines and mobile professional labels, native page reading order, a static expanded mobile navigation without JavaScript, focus transfer to the destination heading when the enhanced menu closes, and native disclosure elements. The lanyard now swings only on request; only technology strips reveal on scroll. Reduced-motion changes cancel motion and restore focus if the swing button becomes unavailable.
+- **Maintenance:** formatted HTML, CSS and JavaScript, removed the unused stage decoration and stale selectors, and extended `npm test` with a static link/ID/label/asset/font integrity check. Hallmark visual evidence is generated locally and excluded from version control and the production output.
+- **References:** [Hallmark v2.0.0](https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md), [Apple design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [typography](https://developer.apple.com/design/human-interface-guidelines/typography) and [motion](https://developer.apple.com/design/human-interface-guidelines/motion). Apple principles are applied as web design guidance, not as a claim of native platform conformance.
+
+| Audit measure | Before | After |
+|---|---:|---:|
+| Hallmark floor findings | 101 | 0 |
+| Hallmark reflex findings | 83 | 0 |
+| Hallmark warnings | 8 | 0 |
+
+The same Hallmark sloplint v2.0.0 render audit was run at the source and locally served build. Hallmark retained 9/9 links, 3/3 fields, 14/14 script hooks and 5/5 figures; six headings were deliberately reworded in the stylesheet stamp. Two warnings about the lanyard's illustrated strap borders were dismissed as non-UI decoration; 28 non-blocking notes remain about optical artwork spacing, layout density and the professional-focus strip. Chromium passed 1920, 1440, 1280, 900, 768, 651, 650, 390 and 320 px tests; the heading and CTA fit the desktop fold, with no page overflow, missing logo/font assets or script/network errors. axe-core 4.10.3 reported zero selected WCAG 2.0/2.1 A/AA violations on the 1440px and 390px rendered pages. Mobile keyboard focus, Escape, native details, user-triggered GSAP and dynamic reduced motion, and no-JavaScript navigation and logos passed. `npm test` (build, syntax, integrity) and `git diff --check` passed. Automated inspection is not full accessibility certification; screen readers, Firefox, Safari and field performance remain untested.
+
+The highest-value remaining content improvement is real, approved project screenshots or case-study evidence replacing the clearly labelled illustrations.

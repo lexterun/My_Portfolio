@@ -3,3 +3,11 @@ dist/
 .vercel/
 .DS_Store
 *.log
+
+# Generated local Hallmark audit evidence (not part of the deployed site).
+.hallmark/before/
+.hallmark/shots/
+.hallmark/before.json
+.hallmark/before.txt
+.hallmark/compare.html
+.hallmark/.gitignore
